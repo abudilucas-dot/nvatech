@@ -1,4 +1,5 @@
-import { Instagram, MessageCircle } from "lucide-react";
+import { ArrowUp, Instagram, MessageCircle } from "lucide-react";
+import { useScrollThreshold } from "@/hooks/use-scroll-threshold";
 import { Logo } from "./Logo";
 import { INSTAGRAM_URL, NAV, WHATSAPP_DISPLAY, waLink } from "./data";
 
@@ -23,10 +24,29 @@ export function Footer() {
   );
 }
 
-export function FloatingWhatsApp() {
+export function FloatingActions() {
+  const showBackToTop = useScrollThreshold(500);
+
   return (
-    <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_32px_var(--glow)] transition hover:scale-105">
-      <MessageCircle className="h-6 w-6" />
-    </a>
+    <div className="floating-actions fixed right-5 bottom-5 z-50 flex flex-col items-center gap-3">
+      {showBackToTop && (
+        <a
+          href="#inicio"
+          aria-label="Voltar ao topo"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-md transition-colors hover:border-primary/60 hover:text-primary motion-reduce:transition-none"
+        >
+          <ArrowUp aria-hidden="true" className="size-5" />
+        </a>
+      )}
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversar no WhatsApp"
+        className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_32px_var(--glow)] transition hover:scale-105 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+      >
+        <MessageCircle aria-hidden="true" className="size-6" />
+      </a>
+    </div>
   );
 }

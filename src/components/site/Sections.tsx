@@ -1,14 +1,33 @@
-import { ArrowRight, ArrowUpRight, Cpu, Target, HeartHandshake, LayoutTemplate, Building2, Globe, Check, Palette, Compass, MonitorSmartphone, MessagesSquare, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Compass,
+  Cpu,
+  HeartHandshake,
+  MessagesSquare,
+  MonitorSmartphone,
+  Palette,
+  Sparkles,
+  Target,
+} from "lucide-react";
 import { Reveal, SectionHead } from "./Reveal";
-import { PROJECTS, waLink } from "./data";
+import { PROJECTS, SERVICES, waLink } from "./data";
+import { pointerPositionHandlers } from "./pointer-position";
 
-const btnPrimary = "inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground shadow-[0_0_32px_var(--glow)] transition hover:brightness-110";
+const magneticSurface =
+  "magnetic-link-surface pointer-events-none inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground shadow-[0_0_32px_var(--glow)] transition group-hover:brightness-110 motion-reduce:transition-none";
 const btnGhost = "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/40 px-7 py-3.5 font-semibold transition hover:border-primary/60 hover:bg-card";
-const card = "rounded-2xl border border-border bg-card/60 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_var(--glow)]";
+const card =
+  "rounded-2xl border border-border bg-card/60 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_20px_60px_-30px_var(--glow)] motion-reduce:hover:translate-y-0 motion-reduce:transition-none";
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden pb-24 pt-36 md:pb-32 md:pt-44">
+    <section
+      id="inicio"
+      tabIndex={-1}
+      className="relative overflow-hidden pb-24 pt-36 md:pb-32 md:pt-44"
+    >
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[140vw] -translate-x-1/2 rounded-full bg-glow blur-[140px] opacity-60" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
@@ -23,7 +42,17 @@ export function Hero() {
             Criamos sites e experiências digitais modernas que fortalecem marcas, conectam empresas aos seus clientes e transformam oportunidades em negócios.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href={waLink("Olá, NVA Tech! Quero solicitar um projeto.")} target="_blank" rel="noopener noreferrer" className={btnPrimary}>Solicitar um projeto <ArrowRight className="h-4 w-4" /></a>
+            <a
+              href={waLink("Olá, NVA Tech! Quero solicitar um projeto.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex rounded-full"
+              {...pointerPositionHandlers}
+            >
+              <span className={magneticSurface}>
+                Solicitar um projeto <ArrowRight className="size-4" />
+              </span>
+            </a>
             <a href="#servicos" className={btnGhost}>Conhecer nossos serviços</a>
           </div>
         </div>
@@ -82,26 +111,41 @@ export function About() {
   );
 }
 
-const services = [
-  { icon: LayoutTemplate, t: "Landing Pages", d: "Desenvolvemos páginas estratégicas, modernas e responsivas, projetadas para apresentar produtos e serviços e gerar oportunidades comerciais.", h: ["Design profissional", "Estrutura estratégica", "Integração com WhatsApp", "Experiência mobile", "Foco em conversão"] },
-  { icon: Building2, t: "Sites Institucionais", d: "Desenvolvemos sites profissionais para empresas que desejam fortalecer sua marca, apresentar seus serviços e conquistar credibilidade no ambiente digital.", h: ["Identidade visual personalizada", "Apresentação institucional", "Seção de serviços", "Integração com canais de contato", "Otimização para dispositivos móveis"] },
-  { icon: Globe, t: "Presença Digital", d: "Ajudamos empresas a estruturarem sua apresentação digital com páginas profissionais e experiências que valorizam seus negócios.", h: ["Apresentação da empresa", "Organização de informações", "Experiência do usuário", "Comunicação estratégica"] },
-];
 export function Services() {
   return (
     <section id="servicos" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Serviços" title="Soluções digitais para impulsionar seu negócio." />
         <div className="grid gap-6 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.t} delay={i * 100} className={`${card} flex flex-col p-8`}>
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-accent"><s.icon className="h-6 w-6 text-primary" strokeWidth={1.5} /></div>
-              <h3 className="font-display text-2xl font-semibold">{s.t}</h3>
-              <p className="mt-3 text-muted-foreground">{s.d}</p>
-              <ul className="mt-6 flex-1 space-y-2.5">
-                {s.h.map((x) => <li key={x} className="flex items-start gap-2.5 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{x}</li>)}
-              </ul>
-              <a href={waLink(`Olá, NVA Tech! Gostaria de um orçamento para: ${s.t}.`)} target="_blank" rel="noopener noreferrer" className={`${btnGhost} mt-8 w-full`}>Solicitar orçamento</a>
+          {SERVICES.map(({ id, icon: Icon, title, description, features }, i) => (
+            <Reveal key={id} delay={i * 100} className="flex">
+              <div id={id} className="service-card flex w-full" {...pointerPositionHandlers}>
+                <div
+                  className={`${card} service-card-surface relative flex w-full flex-col overflow-hidden p-8`}
+                >
+                  <div className="mb-6 flex size-12 items-center justify-center rounded-xl border border-primary/30 bg-accent">
+                    <Icon className="size-6 text-primary" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="font-display text-2xl font-semibold">{title}</h3>
+                  <p className="mt-3 text-muted-foreground">{description}</p>
+                  <ul className="mt-6 flex-1 space-y-2.5">
+                    {features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm">
+                        <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={waLink(`Olá, NVA Tech! Gostaria de um orçamento para: ${title}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${btnGhost} mt-8 w-full`}
+                  >
+                    Solicitar orçamento
+                  </a>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -209,7 +253,17 @@ export function CTA() {
         <div className="relative">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Seu próximo projeto digital começa aqui.</h2>
           <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">Vamos transformar sua ideia em uma presença digital profissional. Entre em contato com a NVA Tech e descubra como podemos ajudar sua empresa.</p>
-          <a href={waLink("Olá, NVA Tech! Quero criar meu site.")} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-10`}>Quero criar meu site <ArrowRight className="h-4 w-4" /></a>
+          <a
+            href={waLink("Olá, NVA Tech! Quero criar meu site.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-10 inline-flex rounded-full"
+            {...pointerPositionHandlers}
+          >
+            <span className={magneticSurface}>
+              Quero criar meu site <ArrowRight className="size-4" />
+            </span>
+          </a>
         </div>
       </Reveal>
     </section>

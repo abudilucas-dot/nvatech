@@ -116,7 +116,7 @@
 
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-section[id] { scroll-margin-top: 5rem; }
+section[id], .service-card { scroll-margin-top: 5rem; }
 @utility grid-bg {
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 56px 56px;
@@ -131,3 +131,40 @@ section[id] { scroll-margin-top: 5rem; }
 @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
 .floaty { animation: floaty 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .floaty { animation: none; } html { scroll-behavior: auto; } }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(header, main, footer, [role="menu"], .floating-actions) :is(a[href], button:not(:disabled)) {
+    cursor: url("/cursor-nva.png") 12 12, pointer;
+  }
+
+  .magnetic-link-surface {
+    transform: translate(
+      calc((var(--pointer-x, 0.5) - 0.5) * 22px),
+      calc((var(--pointer-y, 0.5) - 0.5) * 14px)
+    );
+  }
+
+  .service-card-surface {
+    transform: perspective(850px)
+      rotateX(calc((0.5 - var(--pointer-y, 0.5)) * 15deg))
+      rotateY(calc((var(--pointer-x, 0.5) - 0.5) * 15deg));
+  }
+
+  .service-card-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 240px at calc(var(--pointer-x, 0.5) * 100%) calc(var(--pointer-y, 0.5) * 100%),
+      var(--glow),
+      transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .service-card:hover .service-card-surface::after {
+    opacity: 0.75;
+  }
+}
