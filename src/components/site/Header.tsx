@@ -48,7 +48,7 @@ export function Header() {
   const scrolled = useScrollThreshold(24);
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] motion-reduce:transition-none ${
+      className={`fixed inset-x-0 top-0 z-50 flex max-h-screen flex-col border-b transition-[background-color,border-color,backdrop-filter] supports-[height:100dvh]:max-h-dvh motion-reduce:transition-none ${
         scrolled || open
           ? "border-border bg-background/75 backdrop-blur-xl"
           : "border-transparent bg-background/30 backdrop-blur-md"
@@ -61,7 +61,7 @@ export function Header() {
       }}
     >
       <div
-        className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none ${
+        className={`mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between px-5 transition-[height] duration-300 motion-reduce:transition-none ${
           scrolled ? "h-[3.375rem]" : "h-16"
         }`}
       >
@@ -102,7 +102,7 @@ export function Header() {
       {open && (
         <nav
           id="mobile-navigation"
-          className="border-t border-border px-5 pt-2 pb-6 lg:hidden"
+          className="min-h-0 overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pt-2 pb-6 lg:hidden"
           aria-label="Menu mobile"
         >
           {NAV.map((n) => (

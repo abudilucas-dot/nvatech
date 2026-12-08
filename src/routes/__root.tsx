@@ -81,6 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "color-scheme", content: "only dark" },
+      { name: "theme-color", content: "#030303" },
       { title: "NVA Tech | Criação de Sites e Landing Pages Profissionais" },
       { name: "description", content: "Sites institucionais e landing pages profissionais para empresas de todo o Brasil." },
       { name: "author", content: "NVA Tech" },
@@ -108,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" style={{ colorScheme: "only dark", backgroundColor: "#030303", color: "#fff" }}>
       <head>
         <HeadContent />
       </head>

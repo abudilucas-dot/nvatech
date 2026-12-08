@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 text-sm text-muted-foreground">Desenvolvemos sites institucionais e landing pages profissionais para empresas de todo o Brasil.</p>
-          <p className="mt-4 font-display text-sm font-semibold text-primary">Sua empresa, conectada ao futuro.</p>
+          <p className="mt-4 font-display text-sm font-semibold text-brand">Sua empresa, conectada ao futuro.</p>
         </div>
         <div><h3 className="mb-4 text-sm font-semibold">Navegação</h3><ul className="space-y-2.5 text-sm text-muted-foreground">{NAV.map((n) => <li key={n.id}><a href={`#${n.id}`} className="hover:text-foreground">{n.label}</a></li>)}</ul></div>
         <div><h3 className="mb-4 text-sm font-semibold">Serviços</h3><ul className="space-y-2.5 text-sm text-muted-foreground"><li>Landing pages</li><li>Sites institucionais</li><li>Presença digital</li></ul></div>
@@ -28,12 +28,12 @@ export function FloatingActions() {
   const showBackToTop = useScrollThreshold(500);
 
   return (
-    <div className="floating-actions fixed right-5 bottom-5 z-50 flex flex-col items-center gap-3">
+    <div className="floating-actions fixed right-5 bottom-5 z-40 flex flex-col items-center gap-3">
       {showBackToTop && (
         <a
           href="#inicio"
           aria-label="Voltar ao topo"
-          className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-md transition-colors hover:border-primary/60 hover:text-primary motion-reduce:transition-none"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-md transition-colors hover:border-primary/60 hover:text-brand motion-reduce:transition-none"
         >
           <ArrowUp aria-hidden="true" className="size-5" />
         </a>

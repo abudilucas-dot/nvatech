@@ -70,7 +70,7 @@ export function Hero() {
               </div>
             </div>
             <div className="absolute -bottom-6 -left-8 flex items-center gap-3 rounded-xl border border-border bg-card/90 px-4 py-3 backdrop-blur">
-              <MonitorSmartphone className="h-5 w-5 text-primary" /><span className="text-sm">100% responsivo</span>
+              <MonitorSmartphone className="h-5 w-5 text-brand" /><span className="text-sm">100% responsivo</span>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export function About() {
     <section id="sobre" className="border-t border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2">
         <Reveal>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Sobre a NVA Tech</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Sobre a NVA Tech</p>
           <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">Mais do que criar sites, construímos oportunidades digitais.</h2>
         </Reveal>
         <Reveal delay={100} className="space-y-5 text-muted-foreground">
@@ -101,7 +101,7 @@ export function About() {
       <div className="mx-auto mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-3">
         {pillars.map((p, i) => (
           <Reveal key={p.t} delay={i * 100} className={`${card} p-7`}>
-            <p.icon className="mb-5 h-7 w-7 text-primary" strokeWidth={1.5} />
+            <p.icon className="mb-5 h-7 w-7 text-brand" strokeWidth={1.5} />
             <h3 className="font-display text-xl font-semibold">{p.t}</h3>
             <p className="mt-2 text-muted-foreground">{p.d}</p>
           </Reveal>
@@ -124,14 +124,14 @@ export function Services() {
                   className={`${card} service-card-surface relative flex w-full flex-col overflow-hidden p-8`}
                 >
                   <div className="mb-6 flex size-12 items-center justify-center rounded-xl border border-primary/30 bg-accent">
-                    <Icon className="size-6 text-primary" strokeWidth={1.5} />
+                    <Icon className="size-6 text-brand" strokeWidth={1.5} />
                   </div>
                   <h3 className="font-display text-2xl font-semibold">{title}</h3>
                   <p className="mt-3 text-muted-foreground">{description}</p>
                   <ul className="mt-6 flex-1 space-y-2.5">
                     {features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5 text-sm">
-                        <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                        <Check className="mt-0.5 size-4 shrink-0 text-brand" />
                         {feature}
                       </li>
                     ))}
@@ -169,7 +169,7 @@ export function Process() {
           <div className="absolute left-6 top-6 h-[calc(100%-3rem)] w-px bg-linear-to-b from-primary via-primary/40 to-transparent md:left-0 md:top-6 md:h-px md:w-full md:bg-linear-to-r" />
           {steps.map(([n, t, d], i) => (
             <Reveal key={n} delay={i * 120} className="relative pl-20 md:pl-0">
-              <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-background font-display font-bold text-primary shadow-[0_0_24px_var(--glow)] md:relative">{n}</div>
+              <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-background font-display font-bold text-brand shadow-[0_0_24px_var(--glow)] md:relative">{n}</div>
               <h3 className="font-display text-xl font-semibold md:mt-6">{t}</h3>
               <p className="mt-2 text-muted-foreground">{d}</p>
             </Reveal>
@@ -196,11 +196,11 @@ export function Portfolio() {
                 )}
               </div>
               <div className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">{p.segment}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand">{p.segment}</p>
                 <h3 className="mt-2 font-display text-xl font-semibold">{p.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
                 {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Visualizar projeto <ArrowUpRight className="h-4 w-4" /></a>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">Visualizar projeto <ArrowUpRight className="h-4 w-4" /></a>
                 ) : (
                   <span className="mt-5 inline-flex text-sm text-muted-foreground">Em breve</span>
                 )}
@@ -208,10 +208,10 @@ export function Portfolio() {
             </Reveal>
           ))}
           <Reveal className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-10 text-center">
-            <Sparkles className="mb-4 h-7 w-7 text-primary" strokeWidth={1.5} />
+            <Sparkles className="mb-4 h-7 w-7 text-brand" strokeWidth={1.5} />
             <h3 className="font-display text-xl font-semibold">Seu projeto pode ser o próximo</h3>
             <p className="mt-2 text-sm text-muted-foreground">Novos trabalhos serão adicionados em breve.</p>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Fale com a gente <ArrowRight className="h-4 w-4" /></a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">Fale com a gente <ArrowRight className="h-4 w-4" /></a>
           </Reveal>
         </div>
       </div>
@@ -233,7 +233,7 @@ export function Differentials() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {diffs.map((x, i) => (
             <Reveal key={x.t} delay={i * 80} className={`${card} p-7`}>
-              <x.icon className="mb-5 h-7 w-7 text-primary" strokeWidth={1.5} />
+              <x.icon className="mb-5 h-7 w-7 text-brand" strokeWidth={1.5} />
               <h3 className="font-display text-lg font-semibold">{x.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{x.d}</p>
             </Reveal>

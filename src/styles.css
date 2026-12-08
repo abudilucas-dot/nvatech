@@ -44,6 +44,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-brand: var(--brand);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -84,7 +85,8 @@
   --card-foreground: oklch(1 0 0);
   --popover: oklch(0.14 0.006 286);
   --popover-foreground: oklch(1 0 0);
-  --primary: oklch(0.57 0.23 262);
+  --primary: oklch(0.55 0.21 262);
+  --brand: oklch(0.69 0.17 260);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.18 0.006 286);
   --secondary-foreground: oklch(1 0 0);
@@ -126,11 +128,22 @@ section[id], .service-card { scroll-margin-top: 5rem; }
   background: linear-gradient(120deg, var(--foreground) 30%, var(--primary) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
+@keyframes reveal-in {
+  from { opacity: 0.85; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.reveal.in {
+  animation: reveal-in 0.4s ease-out var(--reveal-delay, 0ms);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .reveal.in { animation-delay: 0ms; }
+}
+
 @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
 .floaty { animation: floaty 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .floaty { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .reveal.in, .floaty { animation: none; } html { scroll-behavior: auto; } }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   :is(header, main, footer, [role="menu"], .floating-actions) :is(a[href], button:not(:disabled)) {
