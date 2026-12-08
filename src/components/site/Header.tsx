@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import {
   DropdownMenu,
@@ -42,6 +42,26 @@ function ServicesMenu() {
   );
 }
 
+function AnimationControl() {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) return;
+    document.documentElement.setAttribute("data-site-motion", "");
+    return () => document.documentElement.removeAttribute("data-site-motion");
+  }, [enabled]);
+
+  return (
+    <button
+      type="button"
+      className="site-motion-toggle items-center whitespace-nowrap rounded-full border border-border px-2 py-2 text-xs text-foreground hover:border-brand/60 sm:px-3 sm:text-sm"
+      onClick={() => setEnabled((current) => !current)}
+    >
+      {enabled ? "Desativar animações" : "Ativar animações"}
+    </button>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
@@ -79,25 +99,28 @@ export function Header() {
             ),
           )}
         </nav>
-        <a
-          href={waLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_var(--glow)] transition hover:brightness-110 lg:inline-flex"
-        >
-          Solicitar orçamento
-        </a>
-        <button
-          ref={menuToggle}
-          type="button"
-          className="rounded-md p-2 lg:hidden"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          aria-controls={open ? "mobile-navigation" : undefined}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <AnimationControl />
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_var(--glow)] transition hover:brightness-110 lg:inline-flex"
+          >
+            Solicitar orçamento
+          </a>
+          <button
+            ref={menuToggle}
+            type="button"
+            className="rounded-md p-2 lg:hidden"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            aria-controls={open ? "mobile-navigation" : undefined}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav

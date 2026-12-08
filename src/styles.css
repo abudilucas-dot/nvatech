@@ -143,24 +143,48 @@ section[id], .service-card { scroll-margin-top: 5rem; }
 
 @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
 .floaty { animation: floaty 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .reveal.in, .floaty { animation: none; } html { scroll-behavior: auto; } }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+.site-motion-toggle { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-site-motion]) {
+    scroll-behavior: auto;
+    --site-motion-cursor: pointer;
+    --site-motion-transform: none;
+    --site-motion-spotlight: none;
+  }
+
+  html:not([data-site-motion]) :is(.reveal.in, .floaty) { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .site-motion-toggle { display: inline-flex; }
+
+  html[data-site-motion] .magnetic-link-surface {
+    transition: transform 180ms ease-out, filter 180ms ease-out;
+  }
+
+  html[data-site-motion] .service-card-surface {
+    transition: transform 260ms ease-out, border-color 260ms ease-out, box-shadow 260ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
   :is(header, main, footer, [role="menu"], .floating-actions) :is(a[href], button:not(:disabled)) {
-    cursor: url("/cursor-nva.png") 12 12, pointer;
+    cursor: var(--site-motion-cursor, url("/cursor-nva.png") 12 12, pointer);
   }
 
   .magnetic-link-surface {
-    transform: translate(
+    transform: var(--site-motion-transform, translate(
       calc((var(--pointer-x, 0.5) - 0.5) * 22px),
       calc((var(--pointer-y, 0.5) - 0.5) * 14px)
-    );
+    ));
   }
 
   .service-card-surface {
-    transform: perspective(850px)
+    transform: var(--site-motion-transform, perspective(850px)
       rotateX(calc((0.5 - var(--pointer-y, 0.5)) * 15deg))
-      rotateY(calc((var(--pointer-x, 0.5) - 0.5) * 15deg));
+      rotateY(calc((var(--pointer-x, 0.5) - 0.5) * 15deg)));
   }
 
   .service-card-surface::after {
@@ -168,11 +192,11 @@ section[id], .service-card { scroll-margin-top: 5rem; }
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(
+    background: var(--site-motion-spotlight, radial-gradient(
       circle 240px at calc(var(--pointer-x, 0.5) * 100%) calc(var(--pointer-y, 0.5) * 100%),
       var(--glow),
       transparent 75%
-    );
+    ));
     opacity: 0;
     transition: opacity 180ms ease;
   }
