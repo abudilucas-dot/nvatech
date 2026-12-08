@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://id-preview--03d41504-b6a8-4e31-822d-0868e3cf254c.lovable.app/sitemap.xml
+Sitemap: https://nvatech.vercel.app/sitemap.xml

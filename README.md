@@ -4,7 +4,11 @@ Crie um site profissional para nosso empresa
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://nvatech.lovable.app
+**Production**: https://nvatech.vercel.app
+
+## Deploy to Vercel
+
+In the existing Vercel project for `nvatech.vercel.app`, connect `erikleonardoeg-web/nvatech` under **Settings → Git**. The repository owner authorizes the connection once. Use `main` as the production branch and keep the default build settings. Once connected, pushes to `main` automatically update the production domain. No environment variables are required.
 
 ## Build with Lovable
 
