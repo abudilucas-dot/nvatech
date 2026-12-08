@@ -12,6 +12,7 @@ import {
   Target,
 } from "lucide-react";
 import { Reveal, SectionHead } from "./Reveal";
+import { ProjectComparison, ProjectLayers, ServicePath } from "./Experiences";
 import { PROJECTS, SERVICES, waLink } from "./data";
 import { pointerPositionHandlers } from "./pointer-position";
 
@@ -30,7 +31,7 @@ export function Hero() {
     >
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[140vw] -translate-x-1/2 rounded-full bg-glow blur-[140px] opacity-60" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-[1.15fr_1fr]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Sua empresa, conectada ao futuro.
@@ -56,24 +57,7 @@ export function Hero() {
             <a href="#servicos" className={btnGhost}>Conhecer nossos serviços</a>
           </div>
         </div>
-        <div className="hidden lg:block">
-          <div className="floaty relative">
-            <div className="rounded-2xl border border-border bg-surface/90 p-3 shadow-[0_40px_120px_-40px_var(--glow)]">
-              <div className="mb-3 flex gap-1.5 px-2 pt-1"><span className="h-2.5 w-2.5 rounded-full bg-muted" /><span className="h-2.5 w-2.5 rounded-full bg-muted" /><span className="h-2.5 w-2.5 rounded-full bg-muted" /></div>
-              <div className="space-y-4 rounded-xl border border-border bg-background p-6">
-                <div className="h-3 w-24 rounded bg-primary/70" />
-                <div className="h-6 w-4/5 rounded bg-foreground/80" />
-                <div className="h-6 w-3/5 rounded bg-foreground/80" />
-                <div className="h-3 w-full rounded bg-muted" /><div className="h-3 w-5/6 rounded bg-muted" />
-                <div className="flex gap-3 pt-2"><div className="h-9 w-32 rounded-full bg-primary" /><div className="h-9 w-28 rounded-full border border-border" /></div>
-                <div className="grid grid-cols-3 gap-3 pt-4">{[0,1,2].map(i=><div key={i} className="h-20 rounded-lg border border-border bg-card" />)}</div>
-              </div>
-            </div>
-            <div className="absolute -bottom-6 -left-8 flex items-center gap-3 rounded-xl border border-border bg-card/90 px-4 py-3 backdrop-blur">
-              <MonitorSmartphone className="h-5 w-5 text-brand" /><span className="text-sm">100% responsivo</span>
-            </div>
-          </div>
-        </div>
+        <ProjectComparison />
       </div>
     </section>
   );
@@ -116,6 +100,7 @@ export function Services() {
     <section id="servicos" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Serviços" title="Soluções digitais para impulsionar seu negócio." />
+        <ServicePath />
         <div className="grid gap-6 lg:grid-cols-3">
           {SERVICES.map(({ id, icon: Icon, title, description, features }, i) => (
             <Reveal key={id} delay={i * 100} className="flex">
@@ -162,18 +147,21 @@ const steps = [
 ] as const;
 export function Process() {
   return (
-    <section className="border-y border-border bg-surface/40 py-24 md:py-32">
+    <section id="processo" className="border-y border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Processo" title="Do planejamento à presença digital." />
-        <div className="relative grid gap-10 md:grid-cols-4 md:gap-6">
-          <div className="absolute left-6 top-6 h-[calc(100%-3rem)] w-px bg-linear-to-b from-primary via-primary/40 to-transparent md:left-0 md:top-6 md:h-px md:w-full md:bg-linear-to-r" />
-          {steps.map(([n, t, d], i) => (
-            <Reveal key={n} delay={i * 120} className="relative pl-20 md:pl-0">
-              <div className="absolute left-0 top-0 flex h-12 w-12 items-center justify-center rounded-full border border-primary/50 bg-background font-display font-bold text-brand shadow-[0_0_24px_var(--glow)] md:relative">{n}</div>
-              <h3 className="font-display text-xl font-semibold md:mt-6">{t}</h3>
-              <p className="mt-2 text-muted-foreground">{d}</p>
-            </Reveal>
-          ))}
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div className="relative grid gap-7">
+            <div className="absolute left-5 top-5 h-[calc(100%-3rem)] w-px bg-linear-to-b from-primary via-primary/40 to-transparent" />
+            {steps.map(([n, t, d], i) => (
+              <Reveal key={n} delay={i * 100} className="relative pl-14 sm:pl-16">
+                <div className="absolute left-0 top-0 flex size-10 items-center justify-center rounded-full border border-primary/50 bg-background font-display text-sm font-bold text-brand shadow-[0_0_24px_var(--glow)]">{n}</div>
+                <h3 className="font-display text-xl font-semibold">{t}</h3>
+                <p className="mt-1 text-muted-foreground">{d}</p>
+              </Reveal>
+            ))}
+          </div>
+          <ProjectLayers />
         </div>
       </div>
     </section>

@@ -18,6 +18,8 @@ export const SERVICES = [
     id: "landing-pages",
     icon: LayoutTemplate,
     title: "Landing Pages",
+    intent: "Divulgar uma oferta",
+    summary: "Uma página focada em transformar o interesse em contato.",
     description:
       "Desenvolvemos páginas estratégicas, modernas e responsivas, projetadas para apresentar produtos e serviços e gerar oportunidades comerciais.",
     features: [
@@ -32,6 +34,8 @@ export const SERVICES = [
     id: "sites-institucionais",
     icon: Building2,
     title: "Sites Institucionais",
+    intent: "Apresentar minha empresa",
+    summary: "Um site para mostrar quem você é e o que a sua empresa faz.",
     description:
       "Desenvolvemos sites profissionais para empresas que desejam fortalecer sua marca, apresentar seus serviços e conquistar credibilidade no ambiente digital.",
     features: [
@@ -46,6 +50,8 @@ export const SERVICES = [
     id: "presenca-digital",
     icon: Globe,
     title: "Presença Digital",
+    intent: "Organizar minha presença",
+    summary: "Seus serviços e canais de contato reunidos em um só lugar.",
     description:
       "Ajudamos empresas a estruturarem sua apresentação digital com páginas profissionais e experiências que valorizam seus negócios.",
     features: [
@@ -55,7 +61,7 @@ export const SERVICES = [
       "Comunicação estratégica",
     ],
   },
-];
+] as const;
 
 export type Project = {
   name: string;
