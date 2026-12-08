@@ -35,5 +35,6 @@ use the editor.
 
 ## Vercel deployment
 
-- Use `main` as the Vercel production branch. For authorized site changes intended for production, verify the changes, commit, and push to `main`. Follow pull request requirements if the branch is protected.
-- GitHub pushes trigger the Vercel deployment once the repository is connected. Check the deployment and production URL after pushing when access is available.
+- `erikleonardoeg-web/nvatech` is the original repository. Vercel deploys `main` from `abudilucas-dot/nvatech` to `https://nvatech.vercel.app`.
+- For authorized production changes, verify, commit, and push to `main` in the original repository. Apply the same changes on top of `main` in the Vercel-connected repository and push there as well. Follow pull request requirements if either branch is protected.
+- Check the Vercel deployment and production URL after pushing.

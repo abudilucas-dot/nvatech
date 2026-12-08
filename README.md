@@ -8,7 +8,7 @@ This project was built with [Lovable](https://lovable.dev).
 
 ## Deploy to Vercel
 
-In the existing Vercel project for `nvatech.vercel.app`, connect `erikleonardoeg-web/nvatech` under **Settings → Git**. The repository owner authorizes the connection once. Use `main` as the production branch and keep the default build settings. Once connected, pushes to `main` automatically update the production domain. No environment variables are required.
+The existing Vercel project deploys `main` from `abudilucas-dot/nvatech` to `nvatech.vercel.app`. Send production changes to both that branch and `main` in the original repository, `erikleonardoeg-web/nvatech`. Vercel automatically builds and publishes accepted updates from its connected branch. No environment variables are required.
 
 ## Build with Lovable
 
