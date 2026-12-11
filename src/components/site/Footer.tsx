@@ -31,7 +31,7 @@ export function FloatingActions() {
   const showBackToTop = useScrollThreshold(500);
 
   return (
-    <div className="floating-actions fixed right-5 bottom-5 z-40 flex flex-col items-center gap-3">
+    <nav aria-label="Ações rápidas" className="floating-actions fixed right-5 bottom-5 z-40 flex flex-col items-center gap-3">
       {showBackToTop && (
         <a
           href="#inicio"
@@ -50,6 +50,6 @@ export function FloatingActions() {
       >
         <MessageCircle aria-hidden="true" className="size-6" />
       </a>
-    </div>
+    </nav>
   );
 }

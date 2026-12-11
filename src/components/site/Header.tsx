@@ -12,7 +12,7 @@ import { NAV, SERVICES, waLink } from "./data";
 
 const navLink = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
-function ServicesMenu() {
+function ServicesMenu({ container }: { container: HTMLElement | null }) {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
@@ -25,6 +25,7 @@ function ServicesMenu() {
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent
+        portalContainer={container}
         align="start"
         sideOffset={12}
         className="min-w-52 rounded-xl border-border bg-surface p-1.5 motion-reduce:animate-none"
@@ -64,6 +65,7 @@ function AnimationControl() {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [desktopNav, setDesktopNav] = useState<HTMLElement | null>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const scrolled = useScrollThreshold(24);
   return (
@@ -88,10 +90,14 @@ export function Header() {
         <a href="#inicio" aria-label="NVA Tech — início">
           <Logo />
         </a>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
+        <nav
+          ref={setDesktopNav}
+          className="hidden items-center gap-8 lg:flex"
+          aria-label="Principal"
+        >
           {NAV.map(({ id, label }) =>
             id === "servicos" ? (
-              <ServicesMenu key={id} />
+              <ServicesMenu key={id} container={desktopNav} />
             ) : (
               <a key={id} href={`#${id}`} className={navLink}>
                 {label}
@@ -112,42 +118,41 @@ export function Header() {
           <button
             ref={menuToggle}
             type="button"
-            className="rounded-md p-2 lg:hidden"
+            className="grid size-11 place-items-center rounded-md lg:hidden"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
-            aria-controls={open ? "mobile-navigation" : undefined}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen(!open)}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
-      {open && (
-        <nav
-          id="mobile-navigation"
-          className="min-h-0 overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pt-2 pb-6 lg:hidden"
-          aria-label="Menu mobile"
-        >
-          {NAV.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              onClick={() => setOpen(false)}
-              className="block border-b border-border py-4 text-base"
-            >
-              {n.label}
-            </a>
-          ))}
+      <nav
+        id="mobile-navigation"
+        hidden={!open}
+        className="min-h-0 overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pt-2 pb-6 lg:hidden"
+        aria-label="Menu mobile"
+      >
+        {NAV.map((n) => (
           <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 flex justify-center rounded-full bg-primary py-3 font-semibold text-primary-foreground"
+            key={n.id}
+            href={`#${n.id}`}
+            onClick={() => setOpen(false)}
+            className="block border-b border-border py-4 text-base"
           >
-            Solicitar orçamento
+            {n.label}
           </a>
-        </nav>
-      )}
+        ))}
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 flex justify-center rounded-full bg-primary py-3 font-semibold text-primary-foreground"
+        >
+          Solicitar orçamento
+        </a>
+      </nav>
     </header>
   );
 }

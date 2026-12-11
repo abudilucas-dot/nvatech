@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MessageCircle, MapPin, Send } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { WHATSAPP_DISPLAY, waLink } from "./data";
+import { SERVICES, WHATSAPP_CONTACT, WHATSAPP_DISPLAY, WHATSAPP_MESSAGE, waLink } from "./data";
 
-const SERVICES = ["Landing page", "Site institucional", "Presença digital", "Outro"];
+const serviceOptions = [...SERVICES.map(({ quoteLabel }) => quoteLabel), "Outro"];
 type Fields = {
   nome: string;
   empresa: string;
@@ -11,7 +11,7 @@ type Fields = {
   servico: string;
   descricao: string;
 };
-const empty: Fields = { nome: "", empresa: "", whatsapp: "", servico: "", descricao: "" };
+const empty: Omit<Fields, "servico"> = { nome: "", empresa: "", whatsapp: "", descricao: "" };
 
 export function validate(f: Fields) {
   const e: Partial<Record<keyof Fields, string>> = {};
@@ -28,12 +28,20 @@ export function validate(f: Fields) {
 const input =
   "w-full rounded-xl border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/30";
 
-export function Contact() {
-  const [f, setF] = useState<Fields>(empty);
+export function Contact({
+  service,
+  onServiceChange,
+}: {
+  service: string;
+  onServiceChange: (value: string) => void;
+}) {
+  const [f, setF] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const formRef = useRef<HTMLFormElement>(null);
-  const set = (k: keyof Fields) => (ev: { target: { value: string } }) =>
-    setF({ ...f, [k]: ev.target.value });
+  const set = (key: keyof typeof empty) => (event: { target: { value: string } }) => {
+    const value = event.target.value;
+    setF((current) => ({ ...current, [key]: value }));
+  };
 
   useEffect(() => {
     if (Object.keys(errors).length) {
@@ -41,13 +49,20 @@ export function Contact() {
     }
   }, [errors]);
 
-  function submit(ev: FormEvent) {
-    ev.preventDefault();
-    const e = validate(f);
-    setErrors(e);
-    if (Object.keys(e).length) return;
-    const msg = `Olá, NVA Tech! Gostaria de solicitar um orçamento.\n\n*Nome:* ${f.nome}\n*Empresa:* ${f.empresa || "-"}\n*WhatsApp:* ${f.whatsapp}\n*Serviço:* ${f.servico}\n*Projeto:* ${f.descricao}`;
-    window.open(waLink(msg), "_blank", "noopener,noreferrer");
+  const message = [
+    WHATSAPP_MESSAGE,
+    "",
+    `*Nome:* ${f.nome.trim()}`,
+    `*Empresa:* ${f.empresa.trim() || "-"}`,
+    `*WhatsApp:* ${f.whatsapp.trim()}`,
+    `*Serviço:* ${service}`,
+    `*Projeto:* ${f.descricao.trim()}`,
+  ].join("\n");
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    const validation = validate({ ...f, servico: service });
+    setErrors(validation);
+    if (Object.keys(validation).length) event.preventDefault();
   }
 
   const describedBy = (field: keyof Fields) => (errors[field] ? `${field}-error` : undefined);
@@ -59,7 +74,12 @@ export function Contact() {
     );
 
   return (
-    <section id="contato" data-scroll-scene="contact" className="border-t border-border py-24 md:py-32">
+    <section
+      id="contato"
+      tabIndex={-1}
+      data-scroll-scene="contact"
+      className="border-t border-border py-24 md:py-32"
+    >
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
@@ -97,9 +117,14 @@ export function Contact() {
           <form
             ref={formRef}
             onSubmit={submit}
+            action={WHATSAPP_CONTACT}
+            method="get"
+            target="_blank"
+            rel="noopener noreferrer"
             noValidate
             className="journey-form relative grid gap-5 rounded-3xl border border-border bg-card/60 p-6 sm:grid-cols-2 md:p-10"
           >
+            <input type="hidden" name="text" value={message} />
             <p role="status" className="sr-only">
               {Object.keys(errors).length > 0 && "Revise os campos indicados no formulário."}
             </p>
@@ -110,6 +135,7 @@ export function Contact() {
               <input
                 id="nome"
                 autoComplete="name"
+                maxLength={100}
                 className={input}
                 value={f.nome}
                 onChange={set("nome")}
@@ -129,6 +155,7 @@ export function Contact() {
                 value={f.empresa}
                 onChange={set("empresa")}
                 autoComplete="organization"
+                maxLength={120}
               />
             </div>
             <div>
@@ -140,6 +167,7 @@ export function Contact() {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
+                maxLength={24}
                 placeholder="(00) 00000-0000"
                 className={input}
                 value={f.whatsapp}
@@ -157,14 +185,14 @@ export function Contact() {
               <select
                 id="servico"
                 className={input}
-                value={f.servico}
-                onChange={set("servico")}
+                value={service}
+                onChange={(event) => onServiceChange(event.target.value)}
                 required
                 aria-invalid={!!errors.servico}
                 aria-describedby={describedBy("servico")}
               >
                 <option value="">Selecione</option>
-                {SERVICES.map((service) => (
+                {serviceOptions.map((service) => (
                   <option key={service}>{service}</option>
                 ))}
               </select>
@@ -177,6 +205,7 @@ export function Contact() {
               <textarea
                 id="descricao"
                 rows={5}
+                maxLength={600}
                 className={input}
                 value={f.descricao}
                 onChange={set("descricao")}
@@ -190,9 +219,23 @@ export function Contact() {
               type="submit"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground shadow-[0_0_32px_var(--glow)] transition hover:brightness-110 sm:col-span-2"
             >
-              Enviar solicitação <Send className="h-4 w-4" />
+              Continuar no WhatsApp <Send aria-hidden="true" className="h-4 w-4" />
             </button>
+            <p className="text-center text-xs text-muted-foreground sm:col-span-2">
+              Revise a mensagem no WhatsApp antes de enviar.
+            </p>
           </form>
+          <noscript>
+            <style>{".journey-form { display: none }"}</style>
+            <a
+              href={waLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
+            >
+              Pedir orçamento pelo WhatsApp
+            </a>
+          </noscript>
         </Reveal>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Contact } from "./Contact";
 import { FloatingActions, Footer } from "./Footer";
 import { Header } from "./Header";
@@ -9,6 +9,7 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const ease = (value: number) => value * value * (3 - 2 * value);
 
 export function HomePage() {
+  const [quoteService, setQuoteService] = useState("");
   const journeyRef = useRef<HTMLDivElement>(null);
   const relayRef = useRef<HTMLDivElement>(null);
 
@@ -27,12 +28,22 @@ export function HomePage() {
     let width = 0;
     let relayVisible = false;
     let stops: number[] = [];
-    let targets: { element: HTMLElement; top: number; height: number; scene: boolean; last: string }[] = [];
+    let targets: {
+      element: HTMLElement;
+      top: number;
+      height: number;
+      scene: boolean;
+      last: string;
+    }[] = [];
 
     // offsetTop keeps the measurements independent of the entrance transforms.
     const pageTop = (element: HTMLElement) => {
       let top = 0;
-      for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) {
+      for (
+        let node: HTMLElement | null = element;
+        node;
+        node = node.offsetParent as HTMLElement | null
+      ) {
         top += node.offsetTop;
       }
       return top;
@@ -60,7 +71,7 @@ export function HomePage() {
           scene: index < scenes.length,
           last: "",
         }));
-        stops = scenes.map(element => pageTop(element) - origin);
+        stops = scenes.map((element) => pageTop(element) - origin);
         needsLayout = false;
       }
 
@@ -101,7 +112,8 @@ export function HomePage() {
         relay.style.setProperty("--relay-light", "0");
         relayVisible = false;
       }
-      journey.setAttribute("data-scroll-motion", "");
+      if (!journey.hasAttribute("data-scroll-motion"))
+        journey.setAttribute("data-scroll-motion", "");
     }
 
     function schedule() {
@@ -139,25 +151,36 @@ export function HomePage() {
 
   return (
     <>
+      <a className="site-skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <Header />
       <div className="site-journey" ref={journeyRef}>
-        <main>
+        <main id="conteudo" tabIndex={-1}>
           <Hero />
           <About />
-          <Services />
+          <Services onQuote={setQuoteService} />
           <Process />
           <Differentials />
           <CTA />
-          <Contact />
+          <Contact service={quoteService} onServiceChange={setQuoteService} />
         </main>
         <Footer />
         <div ref={relayRef} className="journey-relay" aria-hidden="true">
           <div className="journey-relay__orbit" />
           <div className="journey-relay__browser">
-            <div className="brand-assembly__bar"><i /><i /><i /></div>
+            <div className="brand-assembly__bar">
+              <i />
+              <i />
+              <i />
+            </div>
             <div className="brand-assembly__screen">
-              <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
-              <div className="brand-assembly__skeleton"><i /><i /><i /></div>
+              <img src="/nva-tech-logo.webp" alt="" width={440} height={152} />
+              <div className="brand-assembly__skeleton">
+                <i />
+                <i />
+                <i />
+              </div>
             </div>
           </div>
         </div>

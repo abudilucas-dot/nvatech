@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { ArrowDown, ArrowUpRight, ChevronsLeftRight, Layers3, RotateCcw } from "lucide-react";
-import { SERVICES } from "./data";
+import { SERVICES, type QuoteService } from "./data";
 import { pointerPositionHandlers } from "./pointer-position";
 import "./experiences.css";
 import "./comparison-motion.css";
@@ -131,7 +131,7 @@ export function ProjectComparison() {
               </div>
               <div className="comparison-preview comparison-preview--finished" aria-hidden="true">
                 <div className="comparison-brand__nav">
-                  <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+                  <img src="/nva-tech-logo.webp" alt="" width={440} height={152} />
                   <span>Início &nbsp; Serviços</span>
                 </div>
                 <div className="comparison-brand__copy">
@@ -170,7 +170,7 @@ export function ProjectComparison() {
             </div>
           </div>
           <div className="comparison-scene__phone" aria-hidden="true">
-            <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+            <img src="/nva-tech-logo.webp" alt="" width={440} height={152} />
             <img src="/favicon.png" alt="" width={48} height={48} />
             <strong>Sua empresa, conectada ao futuro.</strong>
             <span>Solicitar um projeto</span>
@@ -250,7 +250,7 @@ export function ProjectLayers() {
   );
 }
 
-export function ServicePath() {
+export function ServicePath({ onQuote }: { onQuote: (service: QuoteService) => void }) {
   const [selected, setSelected] = useState(0);
   const service = SERVICES[selected] ?? SERVICES[0];
 
@@ -260,7 +260,7 @@ export function ServicePath() {
         Qual é o seu objetivo?
       </h3>
       <div className="service-path__grid">
-        <div className="service-path__choices">
+        <div className="service-path__choices" role="group" aria-label="Objetivo do projeto">
           {SERVICES.map(({ id, intent, icon: Icon }, index) => (
             <button
               key={id}
@@ -291,9 +291,14 @@ export function ServicePath() {
               <h4 className="font-display text-lg font-semibold">{service.title}</h4>
               <p className="mt-1 text-sm text-muted-foreground">{service.summary}</p>
             </div>
-            <a href={`#${service.id}`}>
-              Ver detalhes <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            <div className="service-path__actions">
+              <a href={`#${service.id}`}>
+                Ver detalhes <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <a href="#contato" onClick={() => onQuote(service.quoteLabel)}>
+                Orçar este serviço <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

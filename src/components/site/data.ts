@@ -1,10 +1,12 @@
 import { Building2, Globe, LayoutTemplate } from "lucide-react";
 
 export const WHATSAPP_NUMBER = "5544984270211";
+export const WHATSAPP_CONTACT = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const WHATSAPP_MESSAGE = "Olá, NVA Tech! Gostaria de solicitar um orçamento.";
 export const WHATSAPP_DISPLAY = "(44) 98427-0211";
 export const INSTAGRAM_URL = "https://instagram.com/nva.tech";
-export const waLink = (msg = "Olá, NVA Tech! Gostaria de solicitar um orçamento.") =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+export const waLink = (msg = WHATSAPP_MESSAGE) =>
+  `${WHATSAPP_CONTACT}?text=${encodeURIComponent(msg)}`;
 
 export const NAV = [
   { id: "inicio", label: "Início" },
@@ -18,6 +20,7 @@ export const SERVICES = [
     id: "landing-pages",
     icon: LayoutTemplate,
     title: "Landing Pages",
+    quoteLabel: "Landing page",
     intent: "Divulgar uma oferta",
     summary: "Uma página focada em transformar o interesse em contato.",
     description:
@@ -34,6 +37,7 @@ export const SERVICES = [
     id: "sites-institucionais",
     icon: Building2,
     title: "Sites Institucionais",
+    quoteLabel: "Site institucional",
     intent: "Apresentar minha empresa",
     summary: "Um site para mostrar quem você é e o que a sua empresa faz.",
     description:
@@ -50,6 +54,7 @@ export const SERVICES = [
     id: "presenca-digital",
     icon: Globe,
     title: "Presença Digital",
+    quoteLabel: "Presença digital",
     intent: "Organizar minha presença",
     summary: "Seus serviços e canais de contato reunidos em um só lugar.",
     description:
@@ -62,6 +67,8 @@ export const SERVICES = [
     ],
   },
 ] as const;
+
+export type QuoteService = (typeof SERVICES)[number]["quoteLabel"];
 
 export type Project = {
   name: string;

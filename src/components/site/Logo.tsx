@@ -1,7 +1,7 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <img
-      src="/nva-tech-logo.png"
+      src="/nva-tech-logo.webp"
       alt="NVA Tech"
       width={440}
       height={152}

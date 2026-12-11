@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Reveal, SectionHead } from "./Reveal";
 import { ProjectComparison, ProjectLayers, ServicePath } from "./Experiences";
-import { PROJECTS, SERVICES, waLink } from "./data";
+import { PROJECTS, SERVICES, waLink, type QuoteService } from "./data";
 import { pointerPositionHandlers } from "./pointer-position";
 
 const magneticSurface =
@@ -75,7 +75,7 @@ const pillars = [
 ];
 export function About() {
   return (
-    <section id="sobre" data-scroll-scene="about" className="border-t border-border bg-surface/40 py-24 md:py-32">
+    <section id="sobre" tabIndex={-1} data-scroll-scene="about" className="border-t border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:gap-14">
         <Reveal>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Sobre a NVA Tech</p>
@@ -87,7 +87,7 @@ export function About() {
             <div className="brand-assembly__browser">
               <div className="brand-assembly__bar"><i /><i /><i /></div>
               <div className="brand-assembly__screen">
-                <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+                <img src="/nva-tech-logo.webp" alt="" width={440} height={152} />
                 <div className="brand-assembly__skeleton"><i /><i /><i /></div>
               </div>
             </div>
@@ -115,16 +115,16 @@ export function About() {
   );
 }
 
-export function Services() {
+export function Services({ onQuote }: { onQuote: (service: QuoteService) => void }) {
   return (
-    <section id="servicos" data-scroll-scene="services" className="py-24 md:py-32">
+    <section id="servicos" tabIndex={-1} data-scroll-scene="services" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Serviços" title="Soluções digitais para impulsionar seu negócio." />
-        <ServicePath />
+        <ServicePath onQuote={onQuote} />
         <div className="journey-cards grid gap-6 lg:grid-cols-3">
           {SERVICES.map(({ id, icon: Icon, title, description, features }, i) => (
             <Reveal key={id} delay={i * 100} className="flex">
-              <div id={id} className="service-card flex w-full" {...pointerPositionHandlers}>
+              <div id={id} tabIndex={-1} className="service-card flex w-full" {...pointerPositionHandlers}>
                 <div
                   className={`${card} service-card-surface relative flex w-full flex-col overflow-hidden p-8`}
                 >
