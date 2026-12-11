@@ -1,0 +1,385 @@
+.comparison-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.comparison-heading h2 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.4vw, 1.12rem);
+}
+
+.comparison-heading h2::before {
+  display: none;
+}
+
+.comparison-replay {
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.25rem;
+  color: var(--brand);
+  font-size: 0.75rem;
+}
+
+.comparison-replay:hover {
+  color: var(--foreground);
+}
+
+.comparison-replay:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.comparison-scene {
+  position: relative;
+  isolation: isolate;
+  perspective: 65rem;
+  background:
+    linear-gradient(transparent 95%, oklch(0.62 0.17 257 / 20%) 100%) center / 1.6rem 1.6rem,
+    radial-gradient(ellipse at 56% 75%, oklch(0.33 0.17 264), transparent 74%),
+    var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+.comparison-scene__assembly {
+  position: relative;
+  padding: 12% 12% 12% 4%;
+  container-type: inline-size;
+}
+
+.comparison-scene__orbits {
+  position: absolute;
+  inset: 10% 2% 6%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.comparison-scene__orbits i {
+  position: absolute;
+  inset: 7% 2%;
+  border: 1px solid oklch(0.67 0.18 253 / 55%);
+  border-radius: 50%;
+  box-shadow: 0 0 1rem oklch(0.54 0.25 263 / 28%);
+  animation: orbit-assembly 1.55s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  transform: rotate(-24deg) scaleY(0.52);
+}
+
+.comparison-scene__orbits i:nth-child(2) {
+  inset: 10% 4%;
+  transform: rotate(26deg) scaleY(0.6);
+  animation-delay: 100ms;
+}
+
+.comparison-scene__orbits i:nth-child(3) {
+  inset: 16% 0 10%;
+  opacity: 0.5;
+  transform: rotate(-35deg) scaleY(0.55);
+  animation-delay: 180ms;
+}
+
+.comparison-scene__desktop {
+  position: relative;
+  border: 1px solid oklch(0.64 0.12 250);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background: oklch(0.21 0.04 257);
+  box-shadow: 0 1.25rem 2.3rem oklch(0.1 0.06 268 / 80%);
+  animation: browser-assembly 1.04s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.comparison-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 1.6rem;
+  padding-inline: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  color: oklch(0.8 0.035 250);
+  font:
+    500 0.58rem/1 ui-monospace,
+    monospace;
+}
+
+.comparison-browser-bar span:first-child {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.comparison-browser-bar i {
+  width: 0.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.comparison-scene .project-comparison__stage {
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 1.7;
+}
+
+.comparison-scene .comparison-preview--finished {
+  grid-template-rows: 0.7fr 2.5fr 1fr;
+  gap: 6% 4%;
+  padding: 4%;
+  background:
+    radial-gradient(ellipse at 77% 51%, oklch(0.34 0.18 262), transparent 60%), var(--background);
+  animation: comparison-reveal 1.08s cubic-bezier(0.55, 0, 0.16, 1) 360ms both;
+}
+
+.comparison-scene .project-comparison__divider {
+  animation: comparison-divider 1.08s cubic-bezier(0.55, 0, 0.16, 1) 360ms both;
+}
+
+.comparison-scene__assembly[data-manual="true"]
+  :is(.comparison-preview--finished, .project-comparison__divider) {
+  animation: none;
+}
+
+.comparison-brand__nav {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3%;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(0.35rem, 2.4cqi, 0.65rem);
+  color: var(--muted-foreground);
+}
+
+.comparison-brand__nav img {
+  width: 19%;
+  height: auto;
+}
+
+.comparison-brand__copy,
+.comparison-scene__phone {
+  font-family: var(--font-display);
+}
+
+.comparison-brand__copy strong {
+  display: block;
+  font-size: clamp(0.65rem, 5.6cqi, 1.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.comparison-brand__copy span,
+.comparison-scene__phone span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  margin-top: 6%;
+  padding: 4% 7%;
+  border-radius: 20rem;
+  background: var(--primary);
+  color: var(--foreground);
+  font-size: clamp(0.34rem, 2.28cqi, 0.65rem);
+  white-space: nowrap;
+}
+
+.comparison-brand__copy svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.comparison-brand__mark {
+  display: grid;
+  place-items: center;
+  height: 90%;
+  border: 1px solid oklch(0.68 0.16 251 / 32%);
+  border-radius: 0.5rem;
+  background: radial-gradient(ellipse, oklch(0.64 0.17 251 / 40%), transparent 70%);
+}
+
+.comparison-brand__mark img {
+  width: 38%;
+  height: auto;
+  filter: drop-shadow(0 0 0.75rem oklch(0.7 0.19 254 / 75%));
+}
+
+.comparison-brand__services {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+  font-size: clamp(0.32rem, 2.2cqi, 0.6rem);
+  color: var(--muted-foreground);
+}
+
+.comparison-brand__services span {
+  padding: 6%;
+  border: 1px solid var(--border);
+  border-radius: 0.28rem;
+  white-space: nowrap;
+}
+
+.comparison-scene__phone {
+  position: absolute;
+  inset: auto 2% 6% auto;
+  display: grid;
+  align-content: center;
+  align-items: center;
+  gap: 7%;
+  width: 23%;
+  aspect-ratio: 0.6;
+  padding: 3% 1.7% 2.5%;
+  border: 2px solid oklch(0.67 0.12 254);
+  border-radius: 0.68rem;
+  background:
+    radial-gradient(ellipse at center, oklch(0.34 0.18 262), transparent 80%), var(--background);
+  box-shadow: 0 0.5rem 1.5rem oklch(0.09 0.06 261 / 80%);
+  transform: rotate(8deg);
+  pointer-events: none;
+  animation: phone-assembly 970ms cubic-bezier(0.16, 1, 0.3, 1) 510ms both;
+}
+
+.comparison-scene__phone img:first-child {
+  width: 72%;
+  height: auto;
+}
+
+.comparison-scene__phone img:nth-child(2) {
+  justify-self: center;
+  width: 32%;
+  height: auto;
+  filter: drop-shadow(0 0 0.5rem var(--brand));
+}
+
+.comparison-scene__phone strong {
+  font-size: clamp(0.34rem, 2.65cqi, 0.75rem);
+  line-height: 1.02;
+}
+
+.comparison-scene__phone span {
+  width: max-content;
+  font-size: clamp(0.28rem, 1.55cqi, 0.55rem);
+}
+
+.comparison-scene[data-started="false"]
+  :is(
+    .comparison-scene__orbits i,
+    .comparison-scene__desktop,
+    .comparison-scene__phone,
+    .comparison-preview--finished,
+    .project-comparison__divider
+  ) {
+  animation-play-state: paused;
+}
+
+@keyframes browser-assembly {
+  from {
+    opacity: 0;
+    translate: -10% 15%;
+    rotate: y -35deg;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: y 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes phone-assembly {
+  from {
+    opacity: 0;
+    translate: 45% 35%;
+    rotate: -25deg;
+    scale: 0.75;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes orbit-assembly {
+  from {
+    rotate: -110deg;
+    scale: 0.35;
+    opacity: 0;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes comparison-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 calc(100% - var(--comparison)) 0 0);
+  }
+}
+
+@keyframes comparison-divider {
+  from {
+    left: 0.875rem;
+  }
+  to {
+    left: clamp(0.875rem, var(--comparison), 100% - 0.875rem);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .comparison-scene__assembly {
+    transform: rotateX(calc((0.5 - var(--pointer-y, 0.5)) * 8deg))
+      rotateY(calc((var(--pointer-x, 0.5) - 0.5) * 9deg));
+    transition: transform 250ms ease-out;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .comparison-scene__orbits {
+    animation: orbit-scroll linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+
+  @keyframes orbit-scroll {
+    from {
+      transform: translateY(9%) rotate(-10deg);
+    }
+    to {
+      transform: translateY(-9%) rotate(10deg);
+    }
+  }
+}
+
+@media (max-width: 23rem) {
+  .comparison-replay {
+    font-size: 0.65rem;
+  }
+
+  .comparison-browser-bar {
+    min-height: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-site-motion]) .comparison-replay {
+    display: none;
+  }
+
+  html:not([data-site-motion]) .comparison-scene__assembly {
+    transform: none;
+    transition: none;
+  }
+
+  html:not([data-site-motion]) .comparison-scene__assembly * {
+    animation: none;
+  }
+}

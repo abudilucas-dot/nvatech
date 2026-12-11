@@ -5,8 +5,8 @@ import { INSTAGRAM_URL, NAV, WHATSAPP_DISPLAY, waLink } from "./data";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <footer data-scroll-scene="footer" className="border-t border-border bg-surface/60">
+      <div data-scroll-item className="journey-footer-links mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo />
           <p className="mt-4 text-sm text-muted-foreground">Desenvolvemos sites institucionais e landing pages profissionais para empresas de todo o Brasil.</p>
@@ -18,6 +18,9 @@ export function Footer() {
           <li><a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-foreground"><MessageCircle className="h-4 w-4" />{WHATSAPP_DISPLAY}</a></li>
           <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-foreground"><Instagram className="h-4 w-4" />Instagram</a></li>
           <li>Atendimento em todo o Brasil</li></ul></div>
+      </div>
+      <div className="journey-footer-mark" data-scroll-item aria-hidden="true">
+        <Logo className="journey-footer-mark__logo" />
       </div>
       <p className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 NVA Tech. Todos os direitos reservados.</p>
     </footer>

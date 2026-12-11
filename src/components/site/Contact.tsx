@@ -59,7 +59,7 @@ export function Contact() {
     );
 
   return (
-    <section id="contato" className="border-t border-border py-24 md:py-32">
+    <section id="contato" data-scroll-scene="contact" className="border-t border-border py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">
@@ -98,7 +98,7 @@ export function Contact() {
             ref={formRef}
             onSubmit={submit}
             noValidate
-            className="grid gap-5 rounded-3xl border border-border bg-card/60 p-6 sm:grid-cols-2 md:p-10"
+            className="journey-form relative grid gap-5 rounded-3xl border border-border bg-card/60 p-6 sm:grid-cols-2 md:p-10"
           >
             <p role="status" className="sr-only">
               {Object.keys(errors).length > 0 && "Revise os campos indicados no formulário."}

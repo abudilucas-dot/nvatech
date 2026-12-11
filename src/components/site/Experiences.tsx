@@ -1,12 +1,36 @@
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { ArrowDown, ChevronsLeftRight, Layers3 } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { ArrowDown, ArrowUpRight, ChevronsLeftRight, Layers3, RotateCcw } from "lucide-react";
 import { SERVICES } from "./data";
+import { pointerPositionHandlers } from "./pointer-position";
 import "./experiences.css";
+import "./comparison-motion.css";
 
 export function ProjectComparison() {
-  const [comparison, setComparison] = useState(55);
+  const [comparison, setComparison] = useState(76);
+  const [take, setTake] = useState(0);
+  const [manual, setManual] = useState(false);
+  const [started, setStarted] = useState(false);
+  const scene = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; startX: number }>(null);
   const slider = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!scene.current) return;
+    if (!("IntersectionObserver" in window)) {
+      setStarted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setStarted(true);
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(scene.current);
+    return () => observer.disconnect();
+  }, []);
 
   function updateSplit(event: PointerEvent<HTMLDivElement>) {
     const { left, width } = event.currentTarget.getBoundingClientRect();
@@ -15,6 +39,7 @@ export function ProjectComparison() {
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    setManual(true);
     drag.current = { pointerId: event.pointerId, startX: event.clientX };
     event.currentTarget.setPointerCapture(event.pointerId);
     if (event.pointerType === "mouse") {
@@ -38,72 +63,119 @@ export function ProjectComparison() {
 
   return (
     <section className="project-comparison" aria-labelledby="comparison-title">
-      <h2 id="comparison-title" className="font-display font-semibold">
-        Do rascunho ao site
-      </h2>
+      <div className="comparison-heading">
+        <h2 id="comparison-title" className="font-display font-semibold">
+          Do rascunho ao site
+        </h2>
+        <button
+          type="button"
+          className="comparison-replay"
+          onClick={() => {
+            setComparison(76);
+            setManual(false);
+            setStarted(true);
+            setTake((current) => current + 1);
+          }}
+        >
+          <RotateCcw size={14} aria-hidden="true" /> Rever animação
+        </button>
+      </div>
       <div
-        className="project-comparison__stage"
-        style={{ "--comparison": `${comparison}%` } as CSSProperties}
-        onPointerDown={startDrag}
-        onPointerMove={moveDrag}
-        onPointerUp={finishDrag}
-        onLostPointerCapture={() => {
-          drag.current = null;
-        }}
+        ref={scene}
+        className="comparison-scene"
+        data-started={started}
+        {...pointerPositionHandlers}
       >
-        <div className="comparison-preview comparison-preview--draft" aria-hidden="true">
-          <div className="comparison-preview__nav">
+        <div key={take} className="comparison-scene__assembly" data-manual={manual}>
+          <div className="comparison-scene__orbits" aria-hidden="true">
             <i />
             <i />
             <i />
           </div>
-          <div className="comparison-preview__copy">
-            <i />
-            <i />
-            <i />
+          <div className="comparison-scene__desktop">
+            <div className="comparison-browser-bar" aria-hidden="true">
+              <span>
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>nvatech.vercel.app</span>
+            </div>
+            <div
+              className="project-comparison__stage"
+              style={{ "--comparison": `${comparison}%` } as CSSProperties}
+              onPointerDown={startDrag}
+              onPointerMove={moveDrag}
+              onPointerUp={finishDrag}
+              onLostPointerCapture={() => {
+                drag.current = null;
+              }}
+            >
+              <div className="comparison-preview comparison-preview--draft" aria-hidden="true">
+                <div className="comparison-preview__nav">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="comparison-preview__copy">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="comparison-preview__art" />
+                <div className="comparison-preview__cards">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              </div>
+              <div className="comparison-preview comparison-preview--finished" aria-hidden="true">
+                <div className="comparison-brand__nav">
+                  <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+                  <span>Início &nbsp; Serviços</span>
+                </div>
+                <div className="comparison-brand__copy">
+                  <strong>Sua empresa, conectada ao futuro.</strong>
+                  <span>
+                    Solicitar um projeto <ArrowUpRight />
+                  </span>
+                </div>
+                <div className="comparison-brand__mark">
+                  <img src="/favicon.png" alt="" width={48} height={48} />
+                </div>
+                <div className="comparison-brand__services">
+                  {SERVICES.map(({ id, title }) => (
+                    <span key={id}>{title}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="project-comparison__divider" aria-hidden="true">
+                <ChevronsLeftRight size={19} />
+              </div>
+              <input
+                ref={slider}
+                className="sr-only"
+                type="range"
+                min="0"
+                max="100"
+                value={comparison}
+                aria-label="Comparar rascunho e site pronto"
+                aria-valuetext={`${comparison}% de site pronto`}
+                aria-describedby="comparison-help"
+                onChange={(event) => {
+                  setManual(true);
+                  setComparison(event.currentTarget.valueAsNumber);
+                }}
+              />
+            </div>
           </div>
-          <div className="comparison-preview__art" />
-          <div className="comparison-preview__cards">
-            <i />
-            <i />
-            <i />
+          <div className="comparison-scene__phone" aria-hidden="true">
+            <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+            <img src="/favicon.png" alt="" width={48} height={48} />
+            <strong>Sua empresa, conectada ao futuro.</strong>
+            <span>Solicitar um projeto</span>
           </div>
         </div>
-        <div className="comparison-preview comparison-preview--finished" aria-hidden="true">
-          <div className="comparison-preview__nav">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="comparison-preview__copy">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="comparison-preview__art">
-            <i className="floaty" />
-          </div>
-          <div className="comparison-preview__cards">
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-        <div className="project-comparison__divider" aria-hidden="true">
-          <ChevronsLeftRight size={19} />
-        </div>
-        <input
-          ref={slider}
-          className="sr-only"
-          type="range"
-          min="0"
-          max="100"
-          value={comparison}
-          aria-label="Comparar rascunho e site pronto"
-          aria-valuetext={`${comparison}% de site pronto`}
-          aria-describedby="comparison-help"
-          onChange={(event) => setComparison(event.currentTarget.valueAsNumber)}
-        />
       </div>
       <div className="project-comparison__labels" aria-hidden="true">
         <span>Site pronto</span>
@@ -136,6 +208,7 @@ export function ProjectLayers() {
       </div>
       <div
         className="project-layers__scene"
+        data-scroll-item
         id="project-layer-preview"
         data-expanded={expanded}
         onPointerMove={(event) => {
@@ -182,7 +255,7 @@ export function ServicePath() {
   const service = SERVICES[selected] ?? SERVICES[0];
 
   return (
-    <section className="service-path" aria-labelledby="service-path-title">
+    <section data-scroll-item className="service-path" aria-labelledby="service-path-title">
       <h3 id="service-path-title" className="font-display text-xl font-semibold">
         Qual é o seu objetivo?
       </h3>

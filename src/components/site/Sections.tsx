@@ -26,23 +26,29 @@ export function Hero() {
   return (
     <section
       id="inicio"
+      data-scroll-scene="hero"
       tabIndex={-1}
-      className="relative overflow-hidden pb-24 pt-36 md:pb-32 md:pt-44"
+      className="relative overflow-hidden pb-20 pt-26 md:pb-32 md:pt-40"
     >
       <div className="grid-bg pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] max-w-[140vw] -translate-x-1/2 rounded-full bg-glow blur-[140px] opacity-60" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
+      <div className="relative mx-auto grid max-w-7xl gap-x-12 gap-y-6 px-5 lg:grid-cols-[1.15fr_1fr] lg:gap-y-0">
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+          <p className="mb-4 inline-flex lg:mb-6 items-center gap-2 rounded-full border border-border bg-card/50 px-4 py-1.5 text-xs text-muted-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" /> Sua empresa, conectada ao futuro.
           </p>
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
             Sua empresa merece uma <span className="text-gradient">presença digital extraordinária.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+        </div>
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <ProjectComparison />
+        </div>
+        <div className="lg:col-start-1 lg:row-start-2">
+          <p className="max-w-xl text-base text-muted-foreground lg:mt-6 lg:text-lg">
             Criamos sites e experiências digitais modernas que fortalecem marcas, conectam empresas aos seus clientes e transformam oportunidades em negócios.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-10">
             <a
               href={waLink("Olá, NVA Tech! Quero solicitar um projeto.")}
               target="_blank"
@@ -57,7 +63,6 @@ export function Hero() {
             <a href="#servicos" className={btnGhost}>Conhecer nossos serviços</a>
           </div>
         </div>
-        <ProjectComparison />
       </div>
     </section>
   );
@@ -70,19 +75,34 @@ const pillars = [
 ];
 export function About() {
   return (
-    <section id="sobre" className="border-t border-border bg-surface/40 py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-2">
+    <section id="sobre" data-scroll-scene="about" className="border-t border-border bg-surface/40 py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 lg:gap-14">
         <Reveal>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand">Sobre a NVA Tech</p>
           <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl">Mais do que criar sites, construímos oportunidades digitais.</h2>
+          <div className="brand-assembly" data-scroll-item aria-hidden="true">
+            <div className="brand-assembly__grid" />
+            <div className="brand-assembly__orbit" />
+            <div className="brand-assembly__orbit" />
+            <div className="brand-assembly__browser">
+              <div className="brand-assembly__bar"><i /><i /><i /></div>
+              <div className="brand-assembly__screen">
+                <img src="/nva-tech-logo.png" alt="" width={440} height={152} />
+                <div className="brand-assembly__skeleton"><i /><i /><i /></div>
+              </div>
+            </div>
+            <div className="brand-assembly__tile"><Cpu /></div>
+            <div className="brand-assembly__tile"><Target /></div>
+            <div className="brand-assembly__tile"><HeartHandshake /></div>
+          </div>
         </Reveal>
-        <Reveal delay={100} className="space-y-5 text-muted-foreground">
+        <Reveal delay={100} className="space-y-5 self-center text-muted-foreground">
           <p>A NVA Tech nasceu com o propósito de ajudar empresas e empreendedores a fortalecerem sua presença digital.</p>
           <p>Unimos tecnologia, criatividade e estratégia para desenvolver soluções digitais modernas, funcionais e alinhadas aos objetivos de cada negócio.</p>
           <p>Nosso compromisso é transformar ideias em experiências digitais que transmitam profissionalismo, valorizem marcas e aproximem empresas de seus clientes.</p>
         </Reveal>
       </div>
-      <div className="mx-auto mt-16 grid max-w-7xl gap-5 px-5 md:grid-cols-3">
+      <div className="mx-auto journey-cards mt-12 grid max-w-7xl gap-5 px-5 md:grid-cols-3">
         {pillars.map((p, i) => (
           <Reveal key={p.t} delay={i * 100} className={`${card} p-7`}>
             <p.icon className="mb-5 h-7 w-7 text-brand" strokeWidth={1.5} />
@@ -97,11 +117,11 @@ export function About() {
 
 export function Services() {
   return (
-    <section id="servicos" className="py-24 md:py-32">
+    <section id="servicos" data-scroll-scene="services" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Serviços" title="Soluções digitais para impulsionar seu negócio." />
         <ServicePath />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="journey-cards grid gap-6 lg:grid-cols-3">
           {SERVICES.map(({ id, icon: Icon, title, description, features }, i) => (
             <Reveal key={id} delay={i * 100} className="flex">
               <div id={id} className="service-card flex w-full" {...pointerPositionHandlers}>
@@ -147,15 +167,15 @@ const steps = [
 ] as const;
 export function Process() {
   return (
-    <section id="processo" className="border-y border-border bg-surface/40 py-24 md:py-32">
+    <section id="processo" data-scroll-scene="process" className="border-y border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Processo" title="Do planejamento à presença digital." />
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div className="relative grid gap-7">
-            <div className="absolute left-5 top-5 h-[calc(100%-3rem)] w-px bg-linear-to-b from-primary via-primary/40 to-transparent" />
+          <div data-scroll-item className="process-track relative grid gap-7">
+            <div className="process-track__line absolute left-5 top-5 h-[calc(100%-3rem)] w-px" aria-hidden="true" />
             {steps.map(([n, t, d], i) => (
               <Reveal key={n} delay={i * 100} className="relative pl-14 sm:pl-16">
-                <div className="absolute left-0 top-0 flex size-10 items-center justify-center rounded-full border border-primary/50 bg-background font-display text-sm font-bold text-brand shadow-[0_0_24px_var(--glow)]">{n}</div>
+                <div className="process-track__node absolute left-0 top-0 flex size-10 items-center justify-center rounded-full border border-primary/50 bg-background font-display text-sm font-bold text-brand shadow-[0_0_24px_var(--glow)]">{n}</div>
                 <h3 className="font-display text-xl font-semibold">{t}</h3>
                 <p className="mt-1 text-muted-foreground">{d}</p>
               </Reveal>
@@ -215,12 +235,12 @@ const diffs = [
 ];
 export function Differentials() {
   return (
-    <section className="border-t border-border bg-surface/40 py-24 md:py-32">
+    <section data-scroll-scene="differentials" className="border-t border-border bg-surface/40 py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5">
         <SectionHead eyebrow="Diferenciais" title="Por que escolher a NVA Tech?" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-scroll-item className="journey-cards differential-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {diffs.map((x, i) => (
-            <Reveal key={x.t} delay={i * 80} className={`${card} p-7`}>
+            <Reveal key={x.t} delay={i * 80} className={`${card} differential-card p-7`}>
               <x.icon className="mb-5 h-7 w-7 text-brand" strokeWidth={1.5} />
               <h3 className="font-display text-lg font-semibold">{x.t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{x.d}</p>
@@ -234,9 +254,11 @@ export function Differentials() {
 
 export function CTA() {
   return (
-    <section className="px-5 py-24 md:py-32">
-      <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/30 bg-surface px-6 py-16 text-center md:px-16 md:py-24">
+    <section data-scroll-scene="cta" className="px-5 py-24 md:py-32">
+      <Reveal className="journey-cta relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-primary/30 bg-surface px-6 py-16 text-center md:px-16 md:py-24">
         <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[700px] max-w-[160%] -translate-x-1/2 rounded-full bg-glow blur-[100px]" />
+        <div className="journey-cta__field" aria-hidden="true" />
+        <div className="journey-cta__brackets" aria-hidden="true"><i /><i /><i /><i /></div>
         <div className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
         <div className="relative">
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Seu próximo projeto digital começa aqui.</h2>
